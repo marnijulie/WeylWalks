@@ -1,0 +1,258 @@
+\documentclass[10pt,a4paper]{amsart}
+
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{tikz} 
+\usepackage{booktabs,thmtools}
+\usepackage{fullpage}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Theorem declarations
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\declaretheorem[name=Example,qed={\lower-0.3ex\hbox{$\triangleleft$}}]{example}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Appearance
+
+\usepackage[T1]{fontenc}
+\usepackage{ebgaramond}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Editing tools
+\newcommand{\mjm}[2]{\marginpar{\sf\tiny MM #2}{\large\color{violet}\sf #1}}
+\newcommand{\cl}[2]{\marginpar{\sf\tiny CL #2}{\large\color{blue}\sf #1}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Mathmatical shorthands
+\newcommand{\balpha}{{\mbox{\ensuremath{\boldsymbol{\alpha}}}}}
+\newcommand{\biota}{{\mbox{\ensuremath{\boldsymbol{\iota}}}}}
+\newcommand{\btheta}{{\mbox{\ensuremath{\boldsymbol{\theta}}}}}
+\newcommand{\bx}{{\mbox{\ensuremath{\mathbf{x}}}}}
+
+\newcommand{\cW}{\ensuremath{\mathcal{W}}}
+\newcommand{\CT}{\operatorname{CT}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Front matter
+
+\author{Cedric Lecouvey \& Marni Mishna}
+\title{An Analytic approach to the scalar product\\ on the character ring of a Lie Algebra}
+
+\keywords{asymptotic enumeration, analytic combinatorics, scalar product, Lie algebra}
+
+
+\begin{document}
+\maketitle
+{\sl \tableofcontents}
+%---------------------------------------------------------------------------------------
+\section*{Introduction}
+\label{sec:Introduction}
+%---------------------------------------------------------------------------------------
+In this work we determine asymptotic expressions for coefficients of  in tensor products. 
+Contains as a subproblem the enumeration of reflectable walks, but allows more general considerations. \mjm{Is this true?}
+Main results are formulas.
+%---------------------------------------------------------------------------------------
+\part{Formula Derivation}
+\label{part:FormulaDerivation}
+%---------------------------------------------------------------------------------------
+Let  $\mathfrak{g}$ be a simple Lie algeba of rank $d$. We define the \emph{weight lattice} $P$ and the \emph{root lattice} $Q$ as follows: 
+\begin{equation}
+P:= \bigoplus_{i=1}^d \mathbb{Z} w_i\qquad
+Q:=  \bigoplus_{i=1}^d \mathbb{Z} \alpha_i
+\end{equation}
+Let $\cW$ be its Weyl group.  We define the following rings: 
+\begin{equation}
+\mathbb{Z}[e^P]:= \mathbb{Z}[e^{w_1}, \dots, e^{w_d}],
+\end{equation}
+$\cW$ acts on $\mathbb{Z}[e^P]$  with the following action:
+\[
+w\cdot e^\beta = e^{w(\beta)}, \beta\in P.
+\]
+We define the character ring of $\mathfrak{g}$:
+\[
+\mathbb{Z}^w[e^P]:= \left\{ f| w\cdot f = f \right\}.
+\]
+This ring is endowed with a scalar product. It is defined as the constant term in the expression $\frac{1}{|\cW|}f a_\rho \overline{g} \overline{a}_\rho$, which we also denote in the
+\[
+\langle f, g \rangle:= \frac{1}{|\cW|} \CT\left( f a_\rho \overline{g} \overline{a}_\rho\right).
+\] where for any $\beta\in P$ we define:
+\begin{equation}
+ a_\beta := \sum_{w\in \cW} e^{w(\beta)},
+\end{equation}
+and the involutions bar on $\mathbb{Z}[e^P]$ is define by $\overline{e^\beta}=e^{-\beta}$.
+In this notation, $\CT$ indicates the constant term in the expression.  
+
+The Weyl character formula can be written
+\begin{equation}
+s_\lambda := \operatorname{char}\, V(\lambda) = \frac{a_{\lambda+\rho}}{a_\rho},
+\end{equation}
+for those $\lambda\in P_+=\bigoplus_{i=1}^d \mathbb{Z}_{\geq 0} w_i$, a dominant weight and $V(\lambda)$ the irreducible $\mathfrak{g}$-module
+
+Recall the Weyl denominator formula
+\begin{equation}
+ \prod_{\alpha\in R_+}\left(1-e^{-\alpha}\right) = e^{-\rho}\, a_\rho.
+\end{equation}
+
+By the definition of scalar product, we get for $\lambda$, $\mu \in P_+$:
+\begin{equation}\label{eq:schur}
+ \langle s_\lambda, s_\mu\rangle = \frac{1}{|\cW|}\CT \left[ a_{\lambda+\rho} \overline{a_{\mu+\rho}} \right] =\begin{cases} 0 & \mu\neq\lambda\\1&\mu=\nu\end{cases}.
+\end{equation}
+
+\section{The generating series for tensor power multiplicities}
+Throughout this section we fix $\delta\in P_+$ and its corresponding module $V(\delta)$. Next fix any integer $n\geq 0$. The module $V(\delta)^{\otimes n}$ decomposes into irreducible representations of $\mathfrak{g}$ as follows:
+\begin{equation}
+ V(\delta)^{\otimes n} \simeq \bigoplus_{\lambda\in P_+} V(\lambda)^{f_n^\lambda}.
+\end{equation}
+It follows from Eq.~\eqref{eq:schur} that $f_n^\lambda=\langle s_\delta^n, s_\lambda\rangle$. Hence, the the definition of scalar product, we get that 
+\begin{equation}
+ f_n^\lambda=\frac{1}{|\cW|}\CT\left(s_\delta^n a_\rho \overline{s_\lambda}\, \overline{a_\rho}\right).
+\end{equation}
+We can simplify this by rearranging the terms and applying 
+\[a_\rho \overline{a_\rho} = e^\rho \prod_{\alpha\in R_+} (1-e^{-\alpha})\cdot e^{-\rho} \prod_{\alpha\in R_+} (1-e^{\alpha}) = \prod_{\alpha\in R}(1-e^\alpha).\]
+We deduce the following formula:
+\begin{equation}
+ f_n^\lambda = \frac{1}{|\cW|} \CT \left( s_\delta^n a_\rho \overline{a_{\lambda+\rho}}\right).
+\end{equation}
+
+Now let us introduce the series $W_\lambda(t)= \sum_{n\geq 0} f_n^\lambda t^n$. This is the generating series for the walks which remain in the dominant Weyl chamber marked by length. Each path of length $n$ is the concatentation of $n$ elementary Littelmann paths of length 1 (the \emph{step set}) which never exit the chamber.  When $\delta$ is a miniscule weight, the set $B(\delta)$ of such Littelmann paths of length one form a set of simple sets, as they are direct lines between the origin, and the weights in $W(\delta)$.
+
+
+\begin{prop}\label{thm:GF_formula}
+\begin{equation}
+W_\lambda(t) = \frac{1}{|\cW|} \CT \left( \frac{\overline{s_\lambda} \prod_{\alpha\in R} (1-e^\alpha)}{1-ts_\delta} \right).
+\end{equation}
+The generating function for excursions (i.e. $\lambda=0$) is given by
+\[
+W_o(t)=\frac{1}{|\cW|} \CT\left(   \frac{\prod_{\alpha\in R} (1-e^\alpha)}{1-ts_\delta}\right) 
+\]
+\end{prop}
+
+
+
+
+We can define similarly for any dominant weight $\mu$:
+\begin{equation}
+W_{\lambda/\mu}(t) = \frac{1}{|\cW|} \CT \left( \frac{\overline{s_\lambda} s_\mu \prod_{\alpha\in R} (1-e^\alpha)}{1-ts_\delta} \right).
+\end{equation}
+
+Or,
+\begin{equation}
+W_{\lambda/\mu}(t) = \frac{1}{|\cW|} \CT \left(\frac{ e^{-\rho} \overline{a_{\mu+\rho}} a_{\lambda+\rho}}{1-ts_\delta} \right).
+\end{equation}
+
+
+
+
+%---------------------------------------------------------------------------------------
+\section{Counting walks in Weyl chambers}
+\label{sec:WalksinWeyl}
+%---------------------------------------------------------------------------------------
+
+%---------------------------------------------------------------------------------------
+\part{Adding central weights}
+\label{part:Weights}
+%---------------------------------------------------------------------------------------
+
+%---------------------------------------------------------------------------------------
+\part{Analysis of coefficients}
+\label{part:Analysis}
+%---------------------------------------------------------------------------------------
+
+%---------------------------------------------------------------------------------------
+\section{General Theory of Multivariable coefficient extraction}
+\label{sec:Multivariable}
+%--------------------------------------------------------------------------------------- 
+We have written our expressions as constant term extractions of rational functions. We can rewrite these as diagonals, and use theory of analytic combinatorics in several variables as described in the text of Pemantle and Wilson~\cite{PeWi13}. There are three main steps:
+\begin{enumerate}
+\item Determine minimal critical point
+\item Determine contribution at this point
+\end{enumerate}
+\mjm{I think}{} all of the models here fall under the smooth category.
+\subsection{Critical points}
+Critical points satisfy the critical point equations.
+\begin{defn}{Critical point equations}
+\end{defn}
+\subsection{Constant term, and critical exponent}
+\begin{theorem}[H\"ormander; Pemantle and Wilson]\label{integral} 
+Suppose that the functions $A(\btheta)$ and $\phi(\btheta)$ in $d$ variables are smooth in a neighbourhood $\mathcal{N}$ of the origin and that $\phi$ has a critical point at $\btheta = \bf{0}$; the Hessian $\mathcal{H}$ of $\phi$ at $\bf{0}$ is non-singular; $\phi(\bf{0})=0$; and the real part of $\phi(\btheta)$ is non-negative on $\mathcal{N}$. 
+
+Then for any integer $M>0$ there are constants $C_0, \cdots C_M$ such that 
+\begin{equation}
+\int_{\mathcal{N}} A (\btheta) e^{-n \phi(\btheta)} d \btheta = \left( \frac{ 2 \pi }{n} \right)^{d/2} \det{\left( \mathcal{H} \right)}^{-1/2} \cdot \sum_{k=0}^M C_k n^{-k} + O(n^{-M-1}).
+\end{equation}
+The constants $C_k$ are given by the formula: 
+\begin{equation}\label{eq:Ck}
+C_k =  (-1)^k  \sum_{\ell \le 2k} \frac{ \mathcal{D}^{\ell+k} ( A \underline{\phi}^\ell)\bf(0)}{2^{\ell+k} \ell! (\ell+k)!},
+\quad\text{ with }
+\quad\underline{\phi} := \phi - \langle \theta, \mathcal{H} \theta \rangle
+\end{equation}
+where $\mathcal{D}$ is the  differential operator
+$
+\mathcal{D} := \langle \nabla, \mathcal{H}^{-1} \nabla \rangle = \sum_{i,j} (\mathcal{H}^{-1})_{i,j} \, \frac{\partial}{\partial\theta_i} \frac{\partial}{\partial\theta_j}.
+$
+\end{theorem}
+
+In order to compute $\sum a_n t^n = \CT \frac{G(\bx)}{1-tS(\bx)}$ we write this as  $\Delta \frac{G(\bx^{-1})}{1-t\bx S(\bx^{-1})}$. The coefficient 
+
+\begin{eqnarray*}
+a_n&=&\frac{1}{(2\pi i)^{d+1}} \int \frac{G(\bx^{-1})}{1-t\bx S(\bx^{-1})} dt dx\\
+&=&\int \dots \int \frac{G(\bx^{-1}) t^n \bx^n S(\bx^{-1})}{\bx^{n+1}t^{n+1}} dt dx\\
+&=& \frac{1}{(2\pi i)^{d}}\int \frac{G(\bx^{-1}) \bx^n S(\bx^{-1})^n}{\bx^{n+1}} dx\\
+&=&\frac{i^d}{(2\pi i)^{d}}\int G(e^{i\btheta}) S(e^{-i\btheta})^n d\btheta &(x_i= e^{i\theta_i})\\
+&=& \frac{S(x^*)^n}{(2\pi)^{d}}\int G(e^{i\btheta}) e^{-n\phi(n)} d\btheta&\phi(\btheta):=\ln S(x^*) - \ln S(e^{-i\btheta})
+\end{eqnarray*} 
+
+
+We verify that the conditions of the theorem hold: $\phi$ is singular at the origin. 
+\begin{eqnarray}
+a_n&=&\frac{S(x^*)^n}{(2\pi)^{d}} \cdot \left(\frac{2\pi}{n}\right)^{d/2} \left(\det \mathcal{H}\right)^{-1/2} \sum_{k=0}^n c_kn^{-k}\\
+&=&
+\end{eqnarray} 
+Where $c_k=(-1)^k \sum_{\ell\leq k} \frac{\mathcal{D}^{\ell+k}(A\phi^\ell)(0)}{2^{\ell+k}\ell!(\ell+k)!}$, $\mathcal{H}=\left[ \frac{\partial^2}{\partial \theta_j\partial\theta_i}\right]$
+
+\[
+\mathcal{D} = \sum (\mathcal{H}^{-1})_{i,j} \partial\theta_i \partial\theta_j.
+\]
+
+When the Lie group is a tensor product, the 
+%---------------------------------------------------------------------------------
+\section{Effective computation}
+\label{sec:Computation}
+%---------------------------------------------------------------------------------
+\part{Examples of Asymptotic enumeration}
+% Literature survey
+Asymptotic enumeration is the literature is mostly limited to the miniscule case. These typically begin with the enumeration formula of Gessel and Zeilberger, and then invoke methods for estimating Cauchy integrals, such as saddle point analysis~\cite{Feie16, Feie18+} or the Theorem~\cite
+{thm:Hormander}, for example,\cite{MeMi16, MeWi18+, MiSi18+}. Perhaps the most comprehensive reference is \cite{Tate1, TATE2}. \mjm{}{Are these also only miniscule?} References which consider the non-miniscule case are more sparse, but exists in different forms. One example in Type D and type C are considered by Courtiel et al. \cite{CoFuLeMi18}. The so-called Hesitating walks are an example. 
+
+\section{Type $A$}
+\begin{itemize}
+\item Describe all the elements: $W$, $\alpha$, $w$, \dots, 
+\end{itemize}
+\subsection{$A_1^d$}
+\subsection{$A_2^d$}
+\section{Type B}
+\section{Type C}
+\section{Type D}
+\section{Sporadic}
+\mjm{A table might be a useful way to present formulas.}{}
+
+
+
+
+\end{document}
+
+References to look up, and consider.
+
+GRABINER, D.J., Brownian motion in a Weyl chamber, non-colliding particles, and random matrices, Ann. Inst. H. Poincaré Probab. Statist. 35(2), 177-204 (1999) MR1678525
+
+Wolfgang König, Patrick Schmid, Random walks conditioned to stay in Weyl chambers of type C and D, Electron. Commun.
+Probab. 15 (2010) 286–296.
+
+David J. Grabiner, Peter Magyar, Random walks in Weyl chambers and the decomposition of tensor powers, J. Algebraic Combin. 2 (3) (1993) 239–260.
+
+Wolfgang König, Patrick Schmid, Random walks conditioned to stay in Weyl chambers of type C and D, Electron. Commun
+
+Peter Forrester, S. Ole Warnaar, The importance of the Selberg integral, Bull. Amer. Math. Soc. 45 (4) (2008) 489–534.

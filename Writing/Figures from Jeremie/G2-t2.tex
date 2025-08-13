@@ -1,0 +1,687 @@
+\documentclass{article}
+\usepackage{pstricks}
+\usepackage{pst-grad,pst-node}
+\usepackage{multido}
+\parindent=0pt
+\pagestyle{empty}
+
+\definecolor{purple}{rgb}{0.8,0.12,0.8}
+\definecolor{orange}{rgb}{1.0,0.7,0.0}
+\definecolor{pink}{rgb}{1,0.5,0.8}
+\definecolor{blackg}{rgb}{0.1,0.25,0.1}
+\definecolor{ForestGreen}{cmyk}{0.91,0,0.88,0.42}
+\definecolor{Turquoise}{cmyk}{0.85,0,0.20,0}
+
+\definecolor{GreenYellow}{cmyk}{0.15,0,0.69,0} % PANTONE 388
+\definecolor{Yellow}{cmyk}{0,0,1.,0} % PANTONE YELLOW
+\definecolor{Goldenrod}{cmyk}{0,0.10,0.84,0} % PANTONE 109
+\definecolor{Dandelion}{cmyk}{0,0.29,0.84,0} % PANTONE 123
+\definecolor{Apricot}{cmyk}{0,0.32,0.52,0} % PANTONE 1565
+\definecolor{Peach}{cmyk}{0,0.50,0.70,0} % PANTONE 164
+\definecolor{Melon}{cmyk}{0,0.46,0.50,0} % PANTONE 177
+\definecolor{YellowOrange}{cmyk}{0,0.42,1.,0} % PANTONE 130
+\definecolor{Orange}{cmyk}{0,0.61,0.87,0} % PANTONE ORANGE-021
+\definecolor{BurntOrange}{cmyk}{0,0.51,1.,0} % PANTONE 388
+\definecolor{Bittersweet}{cmyk}{0,0.75,1.,0.24} % PANTONE 167
+\definecolor{RedOrange}{cmyk}{0,0.77,0.87,0} % PANTONE 179
+\definecolor{Mahogany}{cmyk}{0,0.85,0.87,0.35} % PANTONE 484
+\definecolor{Maroon}{cmyk}{0,0.87,0.68,0.32} % PANTONE 201
+\definecolor{BrickRed}{cmyk}{0,0.89,0.94,0.28} % PANTONE 1805
+\definecolor{Red}{cmyk}{0,1.,1.,0} % PANTONE RED
+\definecolor{OrangeRed}{cmyk}{0,1.,0.50,0} % No PANTONE,match
+\definecolor{RubineRed}{cmyk}{0,1.,0.13,0} % PANTONE RUBINE-RED
+\definecolor{WildStrawberry}{cmyk}{0,0.96,0.39,0} % PANTONE 206
+\definecolor{Salmon}{cmyk}{0,0.53,0.38,0} % PANTONE 183
+\definecolor{CarnationPink}{cmyk}{0,0.63,0,0} % PANTONE 218
+\definecolor{Magenta}{cmyk}{0,1.,0,0} % PANTONE PROCESS-MAGENTA
+\definecolor{VioletRed}{cmyk}{0,0.81,0,0} % PANTONE 219
+\definecolor{Rhodamine}{cmyk}{0,0.82,0,0} % PANTONE RHODAMINE-RED
+\definecolor{Mulberry}{cmyk}{0.34,0.90,0,0.02} % PANTONE 241
+\definecolor{RedViolet}{cmyk}{0.07,0.90,0,0.34} % PANTONE 234
+\definecolor{Fuchsia}{cmyk}{0.47,0.91,0,0.08} % PANTONE 248
+\definecolor{Lavender}{cmyk}{0,0.48,0,0} % PANTONE 223
+\definecolor{Thistle}{cmyk}{0.12,0.59,0,0} % PANTONE 245
+\definecolor{Orchid}{cmyk}{0.32,0.64,0,0} % PANTONE 252
+\definecolor{DarkOrchid}{cmyk}{0.40,0.80,0.20,0} %  No PANTONE match
+\definecolor{Purple}{cmyk}{0.45,0.86,0,0} % PANTONE PURPLE
+\definecolor{Plum}{cmyk}{0.50,1.,0,0} % PANTONE 518
+\definecolor{Violet}{cmyk}{0.79,0.88,0,0} % PANTONE VIOLET
+\definecolor{RoyalPurple}{cmyk}{0.75,0.90,0,0} % PANTONE 267
+\definecolor{BlueViolet}{cmyk}{0.86,0.91,0,0.04} % PANTONE 2755
+\definecolor{Periwinkle}{cmyk}{0.57,0.55,0,0} % PANTONE 2715
+\definecolor{CadetBlue}{cmyk}{0.62,0.57,0.23,0} % PANTONE (534+535)
+\definecolor{CornflowerBlue}{cmyk}{0.65,0.13,0,0} % PANTONE 292
+\definecolor{MidnightBlue}{cmyk}{0.98,0.13,0,0.43} % PANTONE 302
+\definecolor{NavyBlue}{cmyk}{0.94,0.54,0,0} % PANTONE 293
+\definecolor{RoyalBlue}{cmyk}{1.,0.50,0,0} % No PANTONE match
+\definecolor{Blue}{cmyk}{1.,1.,0,0} % PANTONE BLUE-072
+\definecolor{Cerulean}{cmyk}{0.94,0.11,0,0} % PANTONE 3005
+\definecolor{Cyan}{cmyk}{1.,0,0,0} % PANTONE PROCESS-CYAN
+\definecolor{ProcessBlue}{cmyk}{0.96,0,0,0} % PANTONE PROCESS-BLUE
+\definecolor{SkyBlue}{cmyk}{0.62,0,0.12,0} % PANTONE 2985
+\definecolor{Turquoise}{cmyk}{0.85,0,0.20,0} % PANTONE (312+313)
+\definecolor{TealBlue}{cmyk}{0.86,0,0.34,0.02} % PANTONE 3145
+\definecolor{Aquamarine}{cmyk}{0.82,0,0.30,0} % PANTONE 3135
+\definecolor{BlueGreen}{cmyk}{0.85,0,0.33,0} % PANTONE 320
+\definecolor{Emerald}{cmyk}{1.,0,0.50,0} % No PANTONE match
+\definecolor{JungleGreen}{cmyk}{0.99,0,0.52,0} % PANTONE 328
+\definecolor{SeaGreen}{cmyk}{0.69,0,0.50,0} % PANTONE 3268
+\definecolor{Green}{cmyk}{1.,0,1.,0} % PANTONE GREEN
+\definecolor{ForestGreen}{cmyk}{0.91,0,0.88,0.12} % PANTONE 349
+\definecolor{PineGreen}{cmyk}{0.92,0,0.59,0.25} % PANTONE 323
+\definecolor{LimeGreen}{cmyk}{0.50,0,1.,0} % No PANTONE match
+\definecolor{YellowGreen}{cmyk}{0.44,0,0.74,0} % PANTONE 375
+\definecolor{SpringGreen}{cmyk}{0.26,0,0.76,0} % PANTONE 381
+\definecolor{OliveGreen}{cmyk}{0.64,0,0.95,0.40} % PANTONE 582
+\definecolor{RawSienna}{cmyk}{0,0.72,1.,0.45} % PANTONE 154
+\definecolor{Sepia}{cmyk}{0,0.83,1.,0.70} % PANTONE 161
+\definecolor{Brown}{cmyk}{0,0.81,1.,0.60} % PANTONE 1615
+\definecolor{Tan}{cmyk}{0.14,0.42,0.56,0} % No PANTONE match
+\definecolor{Gray}{cmyk}{0,0,0,0.50} % PANTONE COOL-GRAY-8
+\definecolor{Black}{cmyk}{0,0,0,1.} % PANTONE PROCESS-BLACK
+\definecolor{White}{cmyk}{0,0,0,0} % No PANTON
+
+\begin{document}
+\begin{pspicture}(-6,6)(-6,6)
+
+
+
+\pspolygon[fillcolor=blue,fillstyle=solid](0,0)(0,1)(0.433,0.75)
+\psline[linewidth=.7mm,linecolor=blue]{->}(0,0)(0,3)
+
+\pspolygon[fillcolor=ForestGreen,fillstyle=solid](0,0)(0.433,0.75)(.866,.5)
+\psline[linewidth=.7mm,linecolor=ForestGreen]{->}(0,0)(2.598,1.5)
+
+\pspolygon[fillcolor=gray,fillstyle=solid](0,0)(0,-1)(.433,-.75)
+\psline[linewidth=1.2mm,linecolor=gray]{->}(0,0)(0,-3)
+
+
+\pspolygon[fillcolor=Red,fillstyle=solid](0,0)(.866,0)(.866,-.5)
+\psline[linewidth=.7mm,linecolor=Red]{->}(0,0)(2.598,-1.5)
+\psline[linewidth=.7mm,linecolor=Red]{->}(0,0)(1.732,0)
+\pscircle[linewidth=.7mm,linecolor=Red](0,-.4){.3}
+
+\pspolygon[fillcolor=Plum,fillstyle=solid](0,0)(-.433,0.75)(-.866,.5)
+\psline[linecolor=Plum,linewidth=.7mm]{->}(0,0)(-2.598,1.5)
+\psline[linecolor=Plum,linewidth=.7mm]{->}(0,0)(-.866,1.5)
+\psline[linecolor=Plum,linewidth=.7mm]{->}(0,0)(.866,1.5)
+
+
+\pspolygon[fillcolor=YellowOrange,fillstyle=solid](0,0)(-.866,0)(-.866,-.5)
+\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(0,0)(-2.598,-1.5)
+\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(0,0)(-.866,-1.5)
+\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(0,0)(.866,-1.5)
+\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(0,0)(-1.732,0)
+\pscircle[linewidth=.7mm,linecolor=YellowOrange](0,-.5){.5}
+
+\SpecialCoor
+\psline(0,-6)(0,6)
+\multido{\n=1+1}{7}{
+\psline(\n;30)(\n;330)}
+\rput(1;30){\psline(0,0)(0,5.5)}
+\rput(1;330){\psline(0,0)(0,-5.5)}
+\rput(2;30){\psline(0,0)(0,5)}
+\rput(2;330){\psline(0,0)(0,-5)}
+\rput(3;30){\psline(0,0)(0,4.5)}
+\rput(3;330){\psline(0,0)(0,-4.5)}
+\rput(4;30){\psline(0,0)(0,4)}
+\rput(4;330){\psline(0,0)(0,-4)}
+\rput(5;30){\psline(0,0)(0,3.5)}
+\rput(5;330){\psline(0,0)(0,-3.5)}
+\rput(6;30){\psline(0,0)(0,3)}
+\rput(6;330){\psline(0,0)(0,-3)}
+\rput(7;30){\psline(0,0)(0,2.5)}
+\rput(7;330){\psline(0,0)(0,-2.5)}
+\multido{\n=1+1}{7}{
+\psline(\n;150)(\n;210)}
+\rput(1;150){\psline(0,0)(0,5.5)}
+\rput(1;210){\psline(0,0)(0,-5.5)}
+\rput(2;150){\psline(0,0)(0,5)}
+\rput(2;210){\psline(0,0)(0,-5)}
+\rput(3;150){\psline(0,0)(0,4.5)}
+\rput(3;210){\psline(0,0)(0,-4.5)}
+\rput(4;150){\psline(0,0)(0,4)}
+\rput(4;210){\psline(0,0)(0,-4)}
+\rput(5;150){\psline(0,0)(0,3.5)}
+\rput(5;210){\psline(0,0)(0,-3.5)}
+\rput(6;150){\psline(0,0)(0,3)}
+\rput(6;210){\psline(0,0)(0,-3)}
+\rput(7;150){\psline(0,0)(0,2.5)}
+\rput(7;210){\psline(0,0)(0,-2.5)}
+\multido{\n=1.5+1.5}{4}{
+\psline(-6.062,\n)(6.062,\n)}
+\multido{\n=0+1.5}{5}{
+\psline(-6.062,-\n)(6.062,-\n)}
+\psline(0;0)(7;30)
+
+\rput(0,1){\psline(0;0)(7;30)}
+\rput(0,1){\psline(0;0)(7;210)}
+\rput(0,2){\psline(0;0)(7;30)}
+\rput(0,2){\psline(0;0)(7;210)}
+\rput(0,3){\psline(0;0)(6;30)}
+\rput(0,3){\psline(0;0)(7;210)}
+\rput(0,4){\psline(0;0)(4;30)}
+\rput(0,4){\psline(0;0)(7;210)}
+\rput(0,5){\psline(0;0)(2;30)}
+\rput(0,5){\psline(0;0)(7;210)}
+\rput(0,6){\psline(0;0)(7;210)}
+\rput(-1.732,6){\psline(0;0)(5;210)}
+\rput(-3.464,6){\psline(0;0)(3;210)}
+\rput(-5.196,6){\psline(0;0)(1;210)}
+
+\rput(0,-1){\psline(0;0)(7;30)}
+\rput(0,-1){\psline(0;0)(7;210)}
+\rput(0,-2){\psline(0;0)(7;30)}
+\rput(0,-2){\psline(0;0)(7;210)}
+\rput(0,-3){\psline(0;0)(7;30)}
+\rput(0,-3){\psline(0;0)(6;210)}
+\rput(0,-4){\psline(0;0)(7;30)}
+\rput(0,-4){\psline(0;0)(4;210)}
+\rput(0,-5){\psline(0;0)(7;30)}
+\rput(0,-5){\psline(0;0)(2;210)}
+\rput(0,-6){\psline(0;0)(7;30)}
+\rput(1.732,-6){\psline(0;0)(5;30)}
+\rput(3.464,-6){\psline(0;0)(3;30)}
+\rput(5.196,-6){\psline(0;0)(1;30)}
+
+
+\psline(0;0)(6.928;60)
+\rput(1.732,0){\psline(0;0)(6.928;60)}
+\rput(3.464,0){\psline(0;0)(5.196;60)}
+\rput(5.196,0){\psline(0;0)(1.732;60)}
+\rput(1.732,0){\psline(0;0)(6.928;240)}
+\rput(3.464,0){\psline(0;0)(6.928;240)}
+\rput(5.196,0){\psline(0;0)(6.928;240)}
+\rput(6.062,-1.5){\psline(0;0)(5.196;240)}
+\rput(6.062,-4.5){\psline(0;0)(1.732;240)}
+\rput(-1.732,0){\psline(0;0)(6.928;60)}
+\rput(-3.464,0){\psline(0;0)(6.928;60)}
+\rput(-5.196,0){\psline(0;0)(6.928;60)}
+\rput(-1.732,0){\psline(0;0)(6.928;240)}
+\rput(-3.464,0){\psline(0;0)(5.196;240)}
+\rput(-5.196,0){\psline(0;0)(1.732;240)}
+\rput(-6.062,1.5){\psline(0;0)(5.196;60)}
+\rput(-6.062,4.5){\psline(0;0)(1.732;60)}
+
+\psline(0;0)(6.928;120)
+\psline(0;0)(6.928;300)
+\rput(-1.732,0){\psline(0;0)(6.928;120)}
+\rput(-3.464,0){\psline(0;0)(5.196;120)}
+\rput(-5.196,0){\psline(0;0)(1.732;120)}
+\rput(-1.732,0){\psline(0;0)(6.928;300)}
+\rput(-3.464,0){\psline(0;0)(6.928;300)}
+\rput(-5.196,0){\psline(0;0)(6.928;300)}
+\rput(-6.062,-1.5){\psline(0;0)(5.196;300)}
+\rput(-6.062,-4.5){\psline(0;0)(1.732;300)}
+\rput(1.732,0){\psline(0;0)(6.928;300)}
+\rput(3.464,0){\psline(0;0)(5.196;300)}
+\rput(5.196,0){\psline(0;0)(1.732;300)}
+\rput(1.732,0){\psline(0;0)(6.928;120)}
+\rput(3.464,0){\psline(0;0)(6.928;120)}
+\rput(5.196,0){\psline(0;0)(6.928;120)}
+\rput(6.062,1.5){\psline(0;0)(5.196;120)}
+\rput(6.062,4.5){\psline(0;0)(1.732;120)}
+
+\rput(0,1){\psline(0;0)(7;150)}
+\rput(0,1){\psline(0;0)(7;330)}
+\rput(0,2){\psline(0;0)(7;150)}
+\rput(0,2){\psline(0;0)(7;330)}
+\rput(0,3){\psline(0;0)(6;150)}
+\rput(0,3){\psline(0;0)(7;330)}
+\rput(0,4){\psline(0;0)(4;150)}
+\rput(0,4){\psline(0;0)(7;330)}
+\rput(0,5){\psline(0;0)(7;330)}
+\rput(0,6){\psline(0;0)(7;330)}
+\rput(-1.732,6){\psline(0;0)(2;330)}
+
+\rput(0,-1){\psline(0;0)(7;150)}
+\rput(0,-1){\psline(0;0)(7;330)}
+\rput(0,-2){\psline(0;0)(7;150)}
+\rput(0,-2){\psline(0;0)(7;330)}
+\rput(0,-3){\psline(0;0)(7;150)}
+\rput(0,-3){\psline(0;0)(6;330)}
+\rput(0,-4){\psline(0;0)(7;150)}
+\rput(0,-4){\psline(0;0)(4;330)}
+\rput(0,-5){\psline(0;0)(7;150)}
+\rput(0,-5){\psline(0;0)(2;330)}
+\rput(0,-6){\psline(0;0)(7;150)}
+
+\rput(6.062,3.5){\psline(0;0)(5;150)}
+\rput(6.062,4.5){\psline(0;0)(3;150)}
+\rput(6.062,5.5){\psline(0;0)(1;150)}
+
+\rput(-6.062,-3.5){\psline(0;0)(5;330)}
+\rput(-6.062,-4.5){\psline(0;0)(3;330)}
+\rput(-6.062,-5.5){\psline(0;0)(1;330)}
+
+\psline(0;0)(7;330)
+\psline(0;0)(7;150)
+\psline(0;0)(7;210)
+\psline(0;0)(6.928;240)
+
+%\pscircle[fillstyle=solid,fillcolor=blue](0,0){.31}
+
+
+
+
+
+
+
+
+
+\end{pspicture}
+
+\newpage
+
+\begin{pspicture}(-6,6)(-6,6)
+
+
+
+\pspolygon[fillcolor=blue,fillstyle=solid](0,0)(0,1)(0.433,0.75)
+\psline[linewidth=.7mm,linecolor=blue]{->}(0,0)(0,3)
+
+%\pspolygon[fillcolor=ForestGreen,fillstyle=solid](0,0)(0.433,0.75)(.866,.5)
+\psline[linewidth=.7mm,linecolor=ForestGreen]{->}(0,0)(2.598,1.5)
+%
+%\pspolygon[fillcolor=gray,fillstyle=solid](0,0)(0,-1)(.433,-.75)
+\psline[linewidth=1.2mm,linecolor=gray]{->}(0,0)(0,-3)
+
+%
+%\pspolygon[fillcolor=Red,fillstyle=solid](0,0)(.866,0)(.866,-.5)
+%\psline[linewidth=.5mm,linecolor=Red]{->}(.453,.85)(1.732,0.1)
+\psline[linewidth=.7mm,linecolor=Red]{->}(0,0)(2.598,-1.5)
+\psline[linewidth=.7mm,linecolor=Red](1.3,-.75)(1.38,-.6)
+\psline[linewidth=.7mm,linecolor=Red]{<-}(0.1,.15)(1.4,-.6)
+\psline[linewidth=.7mm,linecolor=Red]{->}(.866,-.3)(1.732,0.2)
+%\pscircle[linewidth=.7mm,linecolor=Red](0,-.4){.3}
+%
+%\pspolygon[fillcolor=Plum,fillstyle=solid](0,0)(-.433,0.75)(-.866,.5)
+\psline[linecolor=Plum,linewidth=.7mm]{->}(-.866,.5)(.866,1.5)
+\psline[linecolor=Plum,linewidth=.7mm]{->}(-1.732,1)(-.866,1.5)
+\psline[linecolor=Plum,linewidth=.7mm]{->}(0,0)(-2.598,1.5)
+
+%
+%\pspolygon[fillcolor=YellowOrange,fillstyle=solid](0,0)(-.866,0)(-.866,-.5)
+\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(0,0)(-2.598,-1.5)
+\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(-.866,-.5)(.866,-1.5)
+\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(-1.732,-1)(-.866,-1.5)
+\psline[linecolor=YellowOrange,linewidth=.9mm](-.35,-.6)(-.433,-.75)
+\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(-.35,-.6)(-1.732,.2)
+\psline[linecolor=YellowOrange,linewidth=.9mm](-.866,-.3)(-.866,-.12)
+\psline[linecolor=YellowOrange,linewidth=.9mm]{<-}(-.2,.2)(-.896,-.14)
+
+%\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(0,0)(-1.732,0)
+%\pscircle[linewidth=.7mm,linecolor=YellowOrange](0,-.5){.5}
+
+\SpecialCoor
+\psline(0,-6)(0,6)
+\multido{\n=1+1}{7}{
+\psline(\n;30)(\n;330)}
+\rput(1;30){\psline(0,0)(0,5.5)}
+\rput(1;330){\psline(0,0)(0,-5.5)}
+\rput(2;30){\psline(0,0)(0,5)}
+\rput(2;330){\psline(0,0)(0,-5)}
+\rput(3;30){\psline(0,0)(0,4.5)}
+\rput(3;330){\psline(0,0)(0,-4.5)}
+\rput(4;30){\psline(0,0)(0,4)}
+\rput(4;330){\psline(0,0)(0,-4)}
+\rput(5;30){\psline(0,0)(0,3.5)}
+\rput(5;330){\psline(0,0)(0,-3.5)}
+\rput(6;30){\psline(0,0)(0,3)}
+\rput(6;330){\psline(0,0)(0,-3)}
+\rput(7;30){\psline(0,0)(0,2.5)}
+\rput(7;330){\psline(0,0)(0,-2.5)}
+\multido{\n=1+1}{7}{
+\psline(\n;150)(\n;210)}
+\rput(1;150){\psline(0,0)(0,5.5)}
+\rput(1;210){\psline(0,0)(0,-5.5)}
+\rput(2;150){\psline(0,0)(0,5)}
+\rput(2;210){\psline(0,0)(0,-5)}
+\rput(3;150){\psline(0,0)(0,4.5)}
+\rput(3;210){\psline(0,0)(0,-4.5)}
+\rput(4;150){\psline(0,0)(0,4)}
+\rput(4;210){\psline(0,0)(0,-4)}
+\rput(5;150){\psline(0,0)(0,3.5)}
+\rput(5;210){\psline(0,0)(0,-3.5)}
+\rput(6;150){\psline(0,0)(0,3)}
+\rput(6;210){\psline(0,0)(0,-3)}
+\rput(7;150){\psline(0,0)(0,2.5)}
+\rput(7;210){\psline(0,0)(0,-2.5)}
+\multido{\n=1.5+1.5}{4}{
+\psline(-6.062,\n)(6.062,\n)}
+\multido{\n=0+1.5}{5}{
+\psline(-6.062,-\n)(6.062,-\n)}
+\psline(0;0)(7;30)
+
+\rput(0,1){\psline(0;0)(7;30)}
+\rput(0,1){\psline(0;0)(7;210)}
+\rput(0,2){\psline(0;0)(7;30)}
+\rput(0,2){\psline(0;0)(7;210)}
+\rput(0,3){\psline(0;0)(6;30)}
+\rput(0,3){\psline(0;0)(7;210)}
+\rput(0,4){\psline(0;0)(4;30)}
+\rput(0,4){\psline(0;0)(7;210)}
+\rput(0,5){\psline(0;0)(2;30)}
+\rput(0,5){\psline(0;0)(7;210)}
+\rput(0,6){\psline(0;0)(7;210)}
+\rput(-1.732,6){\psline(0;0)(5;210)}
+\rput(-3.464,6){\psline(0;0)(3;210)}
+\rput(-5.196,6){\psline(0;0)(1;210)}
+
+\rput(0,-1){\psline(0;0)(7;30)}
+\rput(0,-1){\psline(0;0)(7;210)}
+\rput(0,-2){\psline(0;0)(7;30)}
+\rput(0,-2){\psline(0;0)(7;210)}
+\rput(0,-3){\psline(0;0)(7;30)}
+\rput(0,-3){\psline(0;0)(6;210)}
+\rput(0,-4){\psline(0;0)(7;30)}
+\rput(0,-4){\psline(0;0)(4;210)}
+\rput(0,-5){\psline(0;0)(7;30)}
+\rput(0,-5){\psline(0;0)(2;210)}
+\rput(0,-6){\psline(0;0)(7;30)}
+\rput(1.732,-6){\psline(0;0)(5;30)}
+\rput(3.464,-6){\psline(0;0)(3;30)}
+\rput(5.196,-6){\psline(0;0)(1;30)}
+
+
+\psline(0;0)(6.928;60)
+\rput(1.732,0){\psline(0;0)(6.928;60)}
+\rput(3.464,0){\psline(0;0)(5.196;60)}
+\rput(5.196,0){\psline(0;0)(1.732;60)}
+\rput(1.732,0){\psline(0;0)(6.928;240)}
+\rput(3.464,0){\psline(0;0)(6.928;240)}
+\rput(5.196,0){\psline(0;0)(6.928;240)}
+\rput(6.062,-1.5){\psline(0;0)(5.196;240)}
+\rput(6.062,-4.5){\psline(0;0)(1.732;240)}
+\rput(-1.732,0){\psline(0;0)(6.928;60)}
+\rput(-3.464,0){\psline(0;0)(6.928;60)}
+\rput(-5.196,0){\psline(0;0)(6.928;60)}
+\rput(-1.732,0){\psline(0;0)(6.928;240)}
+\rput(-3.464,0){\psline(0;0)(5.196;240)}
+\rput(-5.196,0){\psline(0;0)(1.732;240)}
+\rput(-6.062,1.5){\psline(0;0)(5.196;60)}
+\rput(-6.062,4.5){\psline(0;0)(1.732;60)}
+
+\psline(0;0)(6.928;120)
+\psline(0;0)(6.928;300)
+\rput(-1.732,0){\psline(0;0)(6.928;120)}
+\rput(-3.464,0){\psline(0;0)(5.196;120)}
+\rput(-5.196,0){\psline(0;0)(1.732;120)}
+\rput(-1.732,0){\psline(0;0)(6.928;300)}
+\rput(-3.464,0){\psline(0;0)(6.928;300)}
+\rput(-5.196,0){\psline(0;0)(6.928;300)}
+\rput(-6.062,-1.5){\psline(0;0)(5.196;300)}
+\rput(-6.062,-4.5){\psline(0;0)(1.732;300)}
+\rput(1.732,0){\psline(0;0)(6.928;300)}
+\rput(3.464,0){\psline(0;0)(5.196;300)}
+\rput(5.196,0){\psline(0;0)(1.732;300)}
+\rput(1.732,0){\psline(0;0)(6.928;120)}
+\rput(3.464,0){\psline(0;0)(6.928;120)}
+\rput(5.196,0){\psline(0;0)(6.928;120)}
+\rput(6.062,1.5){\psline(0;0)(5.196;120)}
+\rput(6.062,4.5){\psline(0;0)(1.732;120)}
+
+\rput(0,1){\psline(0;0)(7;150)}
+\rput(0,1){\psline(0;0)(7;330)}
+\rput(0,2){\psline(0;0)(7;150)}
+\rput(0,2){\psline(0;0)(7;330)}
+\rput(0,3){\psline(0;0)(6;150)}
+\rput(0,3){\psline(0;0)(7;330)}
+\rput(0,4){\psline(0;0)(4;150)}
+\rput(0,4){\psline(0;0)(7;330)}
+\rput(0,5){\psline(0;0)(7;330)}
+\rput(0,6){\psline(0;0)(7;330)}
+\rput(-1.732,6){\psline(0;0)(2;330)}
+
+\rput(0,-1){\psline(0;0)(7;150)}
+\rput(0,-1){\psline(0;0)(7;330)}
+\rput(0,-2){\psline(0;0)(7;150)}
+\rput(0,-2){\psline(0;0)(7;330)}
+\rput(0,-3){\psline(0;0)(7;150)}
+\rput(0,-3){\psline(0;0)(6;330)}
+\rput(0,-4){\psline(0;0)(7;150)}
+\rput(0,-4){\psline(0;0)(4;330)}
+\rput(0,-5){\psline(0;0)(7;150)}
+\rput(0,-5){\psline(0;0)(2;330)}
+\rput(0,-6){\psline(0;0)(7;150)}
+
+\rput(6.062,3.5){\psline(0;0)(5;150)}
+\rput(6.062,4.5){\psline(0;0)(3;150)}
+\rput(6.062,5.5){\psline(0;0)(1;150)}
+
+\rput(-6.062,-3.5){\psline(0;0)(5;330)}
+\rput(-6.062,-4.5){\psline(0;0)(3;330)}
+\rput(-6.062,-5.5){\psline(0;0)(1;330)}
+
+\psline(0;0)(7;330)
+\psline(0;0)(7;150)
+\psline(0;0)(7;210)
+\psline(0;0)(6.928;240)
+
+\end{pspicture}
+
+
+\newpage
+
+\begin{pspicture}(-6,6)(-6,6)
+
+
+
+%\pspolygon[fillcolor=blue,fillstyle=solid](0,0)(0,1)(0.433,0.75)
+\psline[linewidth=.7mm,linecolor=blue]{->}(0,0)(0,3)
+
+% First action
+
+\psline[linewidth=.7mm,linecolor=ForestGreen]{->}(0,0)(2.598,1.5)
+
+
+% Second action
+
+\psline[linecolor=Plum,linewidth=.7mm]{->}(1.732,1)(.866,1.5)
+\psline[linecolor=Plum,linewidth=.7mm]{->}(.866,.5)(-.866,1.5)
+\psline[linecolor=Plum,linewidth=.7mm]{->}(0,0)(-2.598,1.5)
+
+% Third action
+\psline[linewidth=.7mm,linecolor=Red](.433,.75)(.34,.6)
+\psline[linewidth=.7mm,linecolor=Red]{->}(.34,.65)(1.639,-.1)
+
+\psline[linewidth=.7mm,linecolor=Red](-1.299,.75)(-1.392,.6)
+\psline[linewidth=.7mm,linecolor=Red]{->}(-1.392,.6)(-.072,-.1)
+
+\psline[linewidth=.7mm,linecolor=Red]{->}(0,0)(2.598,-1.5)
+
+%Fourth action
+\psline[linecolor=YellowOrange,linewidth=.7mm]{->}(.866,.35)(0.15,-.05)
+\psline[linecolor=YellowOrange,linewidth=.7mm](-.1,.2)(-1.2,.85)
+\psline[linecolor=YellowOrange,linewidth=.7mm](-1.2,.85)(-1.15,.95)
+\psline[linecolor=YellowOrange,linewidth=.7mm](-1.15,.95)(-.866,.78)
+\psline[linecolor=YellowOrange,linewidth=.7mm]{->}(-.866,.78)(-1.612,0.1)
+
+\psline[linecolor=YellowOrange,linewidth=.7mm]{->}(1.732,-1)(.866,-1.5)
+\psline[linecolor=YellowOrange,linewidth=.7mm]{->}(.866,-.5)(-.866,-1.5)
+\psline[linecolor=YellowOrange,linewidth=.7mm]{->}(0,0)(-2.598,-1.5)
+
+
+% 5th action
+\psline[linewidth=.7mm,linecolor=Red]{->}(0,0)(2.598,-1.5)
+
+
+%
+%\psline[linewidth=1.2mm,linecolor=gray]{->}(0,0)(0,-3)
+%
+%%
+%%\pspolygon[fillcolor=Red,fillstyle=solid](0,0)(.866,0)(.866,-.5)
+%%\psline[linewidth=.5mm,linecolor=Red]{->}(.453,.85)(1.732,0.1)
+%\psline[linewidth=.7mm,linecolor=Red]{->}(0,0)(2.598,-1.5)
+%\psline[linewidth=.7mm,linecolor=Red](1.3,-.75)(1.38,-.6)
+%\psline[linewidth=.7mm,linecolor=Red]{<-}(0.1,.15)(1.4,-.6)
+%\psline[linewidth=.7mm,linecolor=Red]{->}(.866,-.3)(1.732,0.2)
+%%\pscircle[linewidth=.7mm,linecolor=Red](0,-.4){.3}
+%%
+%%\pspolygon[fillcolor=Plum,fillstyle=solid](0,0)(-.433,0.75)(-.866,.5)
+%\psline[linecolor=Plum,linewidth=.7mm]{->}(-.866,.5)(.866,1.5)
+%\psline[linecolor=Plum,linewidth=.7mm]{->}(-1.732,1)(-.866,1.5)
+%\psline[linecolor=Plum,linewidth=.7mm]{->}(0,0)(-2.598,1.5)
+%
+%%
+%%\pspolygon[fillcolor=YellowOrange,fillstyle=solid](0,0)(-.866,0)(-.866,-.5)
+%\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(0,0)(-2.598,-1.5)
+%\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(-.866,-.5)(.866,-1.5)
+%\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(-1.732,-1)(-.866,-1.5)
+%\psline[linecolor=YellowOrange,linewidth=.9mm](-.35,-.6)(-.433,-.75)
+%\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(-.35,-.6)(-1.732,.2)
+%\psline[linecolor=YellowOrange,linewidth=.9mm](-.866,-.3)(-.866,-.12)
+%\psline[linecolor=YellowOrange,linewidth=.9mm]{<-}(-.2,.2)(-.896,-.14)
+%
+%%\psline[linecolor=YellowOrange,linewidth=.9mm]{->}(0,0)(-1.732,0)
+%\pscircle[linewidth=.7mm,linecolor=YellowOrange](0,-.5){.5}
+
+\SpecialCoor
+\psline(0,-6)(0,6)
+\multido{\n=1+1}{7}{
+\psline(\n;30)(\n;330)}
+\rput(1;30){\psline(0,0)(0,5.5)}
+\rput(1;330){\psline(0,0)(0,-5.5)}
+\rput(2;30){\psline(0,0)(0,5)}
+\rput(2;330){\psline(0,0)(0,-5)}
+\rput(3;30){\psline(0,0)(0,4.5)}
+\rput(3;330){\psline(0,0)(0,-4.5)}
+\rput(4;30){\psline(0,0)(0,4)}
+\rput(4;330){\psline(0,0)(0,-4)}
+\rput(5;30){\psline(0,0)(0,3.5)}
+\rput(5;330){\psline(0,0)(0,-3.5)}
+\rput(6;30){\psline(0,0)(0,3)}
+\rput(6;330){\psline(0,0)(0,-3)}
+\rput(7;30){\psline(0,0)(0,2.5)}
+\rput(7;330){\psline(0,0)(0,-2.5)}
+\multido{\n=1+1}{7}{
+\psline(\n;150)(\n;210)}
+\rput(1;150){\psline(0,0)(0,5.5)}
+\rput(1;210){\psline(0,0)(0,-5.5)}
+\rput(2;150){\psline(0,0)(0,5)}
+\rput(2;210){\psline(0,0)(0,-5)}
+\rput(3;150){\psline(0,0)(0,4.5)}
+\rput(3;210){\psline(0,0)(0,-4.5)}
+\rput(4;150){\psline(0,0)(0,4)}
+\rput(4;210){\psline(0,0)(0,-4)}
+\rput(5;150){\psline(0,0)(0,3.5)}
+\rput(5;210){\psline(0,0)(0,-3.5)}
+\rput(6;150){\psline(0,0)(0,3)}
+\rput(6;210){\psline(0,0)(0,-3)}
+\rput(7;150){\psline(0,0)(0,2.5)}
+\rput(7;210){\psline(0,0)(0,-2.5)}
+\multido{\n=1.5+1.5}{4}{
+\psline(-6.062,\n)(6.062,\n)}
+\multido{\n=0+1.5}{5}{
+\psline(-6.062,-\n)(6.062,-\n)}
+\psline(0;0)(7;30)
+
+\rput(0,1){\psline(0;0)(7;30)}
+\rput(0,1){\psline(0;0)(7;210)}
+\rput(0,2){\psline(0;0)(7;30)}
+\rput(0,2){\psline(0;0)(7;210)}
+\rput(0,3){\psline(0;0)(6;30)}
+\rput(0,3){\psline(0;0)(7;210)}
+\rput(0,4){\psline(0;0)(4;30)}
+\rput(0,4){\psline(0;0)(7;210)}
+\rput(0,5){\psline(0;0)(2;30)}
+\rput(0,5){\psline(0;0)(7;210)}
+\rput(0,6){\psline(0;0)(7;210)}
+\rput(-1.732,6){\psline(0;0)(5;210)}
+\rput(-3.464,6){\psline(0;0)(3;210)}
+\rput(-5.196,6){\psline(0;0)(1;210)}
+
+\rput(0,-1){\psline(0;0)(7;30)}
+\rput(0,-1){\psline(0;0)(7;210)}
+\rput(0,-2){\psline(0;0)(7;30)}
+\rput(0,-2){\psline(0;0)(7;210)}
+\rput(0,-3){\psline(0;0)(7;30)}
+\rput(0,-3){\psline(0;0)(6;210)}
+\rput(0,-4){\psline(0;0)(7;30)}
+\rput(0,-4){\psline(0;0)(4;210)}
+\rput(0,-5){\psline(0;0)(7;30)}
+\rput(0,-5){\psline(0;0)(2;210)}
+\rput(0,-6){\psline(0;0)(7;30)}
+\rput(1.732,-6){\psline(0;0)(5;30)}
+\rput(3.464,-6){\psline(0;0)(3;30)}
+\rput(5.196,-6){\psline(0;0)(1;30)}
+
+
+\psline(0;0)(6.928;60)
+\rput(1.732,0){\psline(0;0)(6.928;60)}
+\rput(3.464,0){\psline(0;0)(5.196;60)}
+\rput(5.196,0){\psline(0;0)(1.732;60)}
+\rput(1.732,0){\psline(0;0)(6.928;240)}
+\rput(3.464,0){\psline(0;0)(6.928;240)}
+\rput(5.196,0){\psline(0;0)(6.928;240)}
+\rput(6.062,-1.5){\psline(0;0)(5.196;240)}
+\rput(6.062,-4.5){\psline(0;0)(1.732;240)}
+\rput(-1.732,0){\psline(0;0)(6.928;60)}
+\rput(-3.464,0){\psline(0;0)(6.928;60)}
+\rput(-5.196,0){\psline(0;0)(6.928;60)}
+\rput(-1.732,0){\psline(0;0)(6.928;240)}
+\rput(-3.464,0){\psline(0;0)(5.196;240)}
+\rput(-5.196,0){\psline(0;0)(1.732;240)}
+\rput(-6.062,1.5){\psline(0;0)(5.196;60)}
+\rput(-6.062,4.5){\psline(0;0)(1.732;60)}
+
+\psline(0;0)(6.928;120)
+\psline(0;0)(6.928;300)
+\rput(-1.732,0){\psline(0;0)(6.928;120)}
+\rput(-3.464,0){\psline(0;0)(5.196;120)}
+\rput(-5.196,0){\psline(0;0)(1.732;120)}
+\rput(-1.732,0){\psline(0;0)(6.928;300)}
+\rput(-3.464,0){\psline(0;0)(6.928;300)}
+\rput(-5.196,0){\psline(0;0)(6.928;300)}
+\rput(-6.062,-1.5){\psline(0;0)(5.196;300)}
+\rput(-6.062,-4.5){\psline(0;0)(1.732;300)}
+\rput(1.732,0){\psline(0;0)(6.928;300)}
+\rput(3.464,0){\psline(0;0)(5.196;300)}
+\rput(5.196,0){\psline(0;0)(1.732;300)}
+\rput(1.732,0){\psline(0;0)(6.928;120)}
+\rput(3.464,0){\psline(0;0)(6.928;120)}
+\rput(5.196,0){\psline(0;0)(6.928;120)}
+\rput(6.062,1.5){\psline(0;0)(5.196;120)}
+\rput(6.062,4.5){\psline(0;0)(1.732;120)}
+
+\rput(0,1){\psline(0;0)(7;150)}
+\rput(0,1){\psline(0;0)(7;330)}
+\rput(0,2){\psline(0;0)(7;150)}
+\rput(0,2){\psline(0;0)(7;330)}
+\rput(0,3){\psline(0;0)(6;150)}
+\rput(0,3){\psline(0;0)(7;330)}
+\rput(0,4){\psline(0;0)(4;150)}
+\rput(0,4){\psline(0;0)(7;330)}
+\rput(0,5){\psline(0;0)(7;330)}
+\rput(0,6){\psline(0;0)(7;330)}
+\rput(-1.732,6){\psline(0;0)(2;330)}
+
+\rput(0,-1){\psline(0;0)(7;150)}
+\rput(0,-1){\psline(0;0)(7;330)}
+\rput(0,-2){\psline(0;0)(7;150)}
+\rput(0,-2){\psline(0;0)(7;330)}
+\rput(0,-3){\psline(0;0)(7;150)}
+\rput(0,-3){\psline(0;0)(6;330)}
+\rput(0,-4){\psline(0;0)(7;150)}
+\rput(0,-4){\psline(0;0)(4;330)}
+\rput(0,-5){\psline(0;0)(7;150)}
+\rput(0,-5){\psline(0;0)(2;330)}
+\rput(0,-6){\psline(0;0)(7;150)}
+
+\rput(6.062,3.5){\psline(0;0)(5;150)}
+\rput(6.062,4.5){\psline(0;0)(3;150)}
+\rput(6.062,5.5){\psline(0;0)(1;150)}
+
+\rput(-6.062,-3.5){\psline(0;0)(5;330)}
+\rput(-6.062,-4.5){\psline(0;0)(3;330)}
+\rput(-6.062,-5.5){\psline(0;0)(1;330)}
+
+\psline(0;0)(7;330)
+\psline(0;0)(7;150)
+\psline(0;0)(7;210)
+\psline(0;0)(6.928;240)
+
+\end{pspicture}
+
+
+\end{document} 
